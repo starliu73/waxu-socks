@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="袜序 WAXU — 男士商务袜按月订阅，每月精选高品质袜款，全国包邮到家，随时暂停或取消。">
+<title>袜序 WAXU | 男士商务袜 · 按月订阅 · 包邮到家</title>
+<style>
+:root{
+  --bg:#0A0E13;
+  --bg-soft:#0E141C;
+  --card:#121A24;
+  --card-hi:#17212D;
+  --line:rgba(255,255,255,.08);
+  --cyan:#00D4FF;
+  --cyan-soft:rgba(0,212,255,.12);
+  --text:#F4F7FA;
+  --muted:#93A2B4;
+  --dim:#65768B;
+  --gold:#D6B374;
+  --radius:16px;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);line-height:1.6;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(100% - 48px,var(--max));margin-inline:auto}
+.section{padding:106px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1,h2,h3{line-height:1.25;font-weight:700;letter-spacing:-.025em}
+h2{font-size:clamp(30px,4vw,46px);margin:16px 0 14px}
+h3{font-size:20px}
+p{color:var(--muted)}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head p{font-size:16px;line-height:1.9}
+.hl{color:var(--cyan);text-shadow:0 0 32px rgba(0,212,255,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:8px;font-size:15px;font-weight:600;transition:.25s ease;white-space:nowrap}
+.btn-primary{background:var(--cyan);color:#04141B;box-shadow:0 10px 34px rgba(0,212,255,.22)}
+.btn-primary:hover{background:#4AE0FF;transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,212,255,.32)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-sm{height:42px;padding:0 18px;font-size:13px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:100;background:rgba(10,14,19,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:700;letter-spacing:.04em}
+.logo-mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);border-radius:7px;font-size:17px;font-weight:800}
+.logo em{font-style:normal;font-size:11px;color:var(--dim);letter-spacing:.18em;margin-left:5px;font-weight:600}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.nav-links a{transition:.2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+
+/* hero */
+.hero{position:relative;padding:150px 0 0;overflow:hidden;background:radial-gradient(900px 520px at 78% 18%,rgba(0,212,255,.10),transparent 65%),radial-gradient(600px 400px at 8% 60%,rgba(0,120,180,.08),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000,transparent 78%);pointer-events:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center;padding-bottom:88px}
+.hero-copy{padding-bottom:20px}
+.hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.12;letter-spacing:-.045em;margin:20px 0 24px}
+.hero-copy>p{font-size:17px;line-height:1.95;max-width:500px}
+.hero-actions{display:flex;gap:14px;margin:34px 0 44px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:38px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column;gap:2px}
+.hero-stats b{font-size:26px;font-weight:700;letter-spacing:-.03em}
+.hero-stats span{font-size:12px;color:var(--dim)}
+.hero-visual{position:relative;padding:20px 20px 40px 0}
+.visual-frame{position:relative;height:510px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 70px rgba(0,212,255,.08)}
+.visual-frame img{width:100%;height:100%;object-fit:cover;object-position:center 68%}
+.visual-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,18,.10) 0%,rgba(6,12,18,.05) 45%,rgba(6,12,18,.72) 100%)}
+.float-tag{position:absolute;z-index:2;background:rgba(12,18,26,.88);backdrop-filter:blur(12px);border:1px solid rgba(0,212,255,.28);border-radius:9px;padding:10px 14px;font-size:12px;letter-spacing:.04em;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.float-tag b{color:var(--cyan);font-size:16px}
+.tag-1{top:24px;left:24px}
+.tag-2{right:24px;bottom:26px;line-height:1.5}
+.visual-card{position:absolute;z-index:3;left:-26px;bottom:0;width:282px;padding:18px 20px;background:rgba(18,26,36,.96);border:1px solid var(--line);border-radius:14px;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.vc-top{font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.vc-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
+.vc-row span{color:var(--muted)}
+.vc-row b{font-weight:600}
+.vc-bar{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:14px;overflow:hidden}
+.vc-bar i{display:block;width:68%;height:100%;background:linear-gradient(90deg,var(--cyan),#8AF0FF)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.012)}
+.ticker-track{display:flex;gap:52px;white-space:nowrap;padding:18px 0;animation:marquee 30s linear infinite;width:max-content}
+.ticker-track span{font-size:12px;letter-spacing:.16em;color:var(--muted);display:inline-flex;align-items:center;gap:52px}
+.ticker-track span::after{content:"◆";color:var(--cyan);font-size:8px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* features */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:.3s}
+.feature:hover{transform:translateY(-5px);border-color:rgba(0,212,255,.3);background:var(--card-hi)}
+.feature-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--cyan-soft);color:var(--cyan);margin-bottom:22px}
+.feature-icon svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.feature h3{font-size:17px;margin-bottom:10px}
+.feature p{font-size:13px;line-height:1.85}
+
+/* craft */
+.craft{display:grid;grid-template-columns:.92fr 1.08fr;gap:70px;align-items:center}
+.craft-visual{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.craft-visual img{width:100%;height:520px;object-fit:cover}
+.craft-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,12,18,.65))}
+.craft-badge{position:absolute;z-index:2;left:22px;bottom:22px;font-size:11px;letter-spacing:.18em;color:var(--cyan);font-weight:700}
+.craft h2{margin-bottom:20px}
+.craft .lead{font-size:16px;line-height:1.95;margin-bottom:30px}
+.material{margin-bottom:22px}
+.material-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}
+.material-top span{color:var(--muted)}
+.material-top b{font-weight:600}
+.material-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.material-bar i{display:block;height:100%;background:linear-gradient(90deg,#0089A8,var(--cyan));border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.material-bar i.gold{background:linear-gradient(90deg,#8A6A34,var(--gold))}
+.craft-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.craft-notes div{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.craft-notes div::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);flex:none}
+
+/* scene */
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scene-card{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--card)}
+.scene-card img{width:100%;height:340px;object-fit:cover;object-position:center 60%;transition:transform .6s ease}
+.scene-card:hover img{transform:scale(1.05)}
+.scene-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(6,12,18,.88))}
+.scene-cap{position:absolute;z-index:2;left:26px;right:26px;bottom:24px}
+.scene-cap span{display:block;font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700;margin-bottom:7px}
+.scene-cap b{font-size:15px;font-weight:600;line-height:1.6}
+
+/* plans */
+.plans-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.plans-top .sec-head{margin-bottom:0}
+.toggle{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.toggle button{padding:9px 16px;border-radius:7px;font-size:13px;color:var(--muted);transition:.2s}
+.toggle button.active{background:var(--cyan-soft);color:var(--cyan);font-weight:600}
+.toggle button small{font-size:10px;margin-left:5px;color:var(--gold)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 30px;display:flex;flex-direction:column;transition:.3s}
+.plan:hover{border-color:rgba(0,212,255,.35)}
+.plan.selected{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 24px 60px rgba(0,212,255,.09)}
+.plan.featured{background:linear-gradient(180deg,rgba(0,212,255,.07),rgba(18,26,36,1) 42%);transform:translateY(-10px)}
+.plan-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--cyan);color:#04141B;font-size:11px;font-weight:800;letter-spacing:.1em;padding:5px 14px;border-radius:20px;white-space:nowrap}
+.plan h3{font-size:18px;margin-bottom:6px}
+.plan .sub{font-size:12px;color:var(--dim);margin-bottom:24px}
+.price{display:flex;align-items:baseline;gap:3px;margin-bottom:4px}
+.price .cur{font-size:20px;color:var(--cyan);font-weight:600}
+.price .num{font-size:48px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.price .per{font-size:13px;color:var(--muted);margin-left:5px}
+.price-note{font-size:12px;color:var(--dim);min-height:20px}
+.plan ul{list-style:none;margin:26px 0 30px;display:grid;gap:13px;flex:1}
+.plan li{font-size:13px;color:var(--muted);display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+.plan li::before{content:"✓";color:var(--cyan);font-weight:700;flex:none}
+.plan-btn{width:100%;height:46px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:600;transition:.25s}
+.plan-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.plan.selected .plan-btn{background:var(--cyan);color:#04141B;border-color:var(--cyan)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.step{position:relative;padding-top:44px}
+.step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:0;left:0;font-size:40px;font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(0,212,255,.45)}
+.step h3{font-size:17px;margin-bottom:10px}
+.step p{font-size:13px;line-height:1.85;max-width:230px}
+.step::after{content:"";position:absolute;top:21px;left:64px;right:-14px;height:1px;background:linear-gradient(90deg,rgba(0,212,255,.35),transparent)}
+.step:last-child::after{display:none}
+
+/* voices */
+.voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.stars{color:var(--gold);font-size:14px;letter-spacing:3px;margin-bottom:16px}
+.voice p{font-size:14px;line-height:1.9;color:#C6D0DC}
+.voice-by{display:flex;align-items:center;gap:11px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cyan-soft);color:var(--cyan);font-size:13px;font-weight:700}
+.voice-by b{font-size:13px;display:block}
+.voice-by span{font-size:11px;color:var(--dim)}
+
+/* faq */
+.faq{max-width:840px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:15px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:22px;font-weight:400;line-height:1;flex:none}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;line-height:1.9;margin-top:15px;max-width:720px}
+
+/* subscribe */
+.subscribe{background:radial-gradient(700px 400px at 15% 50%,rgba(0,212,255,.08),transparent 70%),var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sub-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.sub-grid h2{margin-bottom:18px}
+.sub-grid .lead{font-size:15px;line-height:1.9;margin-bottom:26px}
+.sub-points{display:grid;gap:12px}
+.sub-points div{display:flex;gap:10px;font-size:13px;color:var(--muted)}
+.sub-points div::before{content:"✓";color:var(--cyan);font-weight:700}
+.form-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.form-panel h3{margin-bottom:5px}
+.form-panel .hint{font-size:12px;color:var(--dim);margin-bottom:26px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.field input{width:100%;height:50px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 16px;color:var(--text);outline:none;transition:.2s;font-size:14px}
+.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-soft)}
+.field input::placeholder{color:#4A5A6C}
+.form-panel .btn{width:100%;margin-top:10px}
+.form-note{font-size:11px;color:var(--dim);text-align:center;margin-top:14px;line-height:1.7}
+.form-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--cyan-soft);border:1px solid rgba(0,212,255,.28);color:var(--cyan);font-size:13px}
+.form-msg.show{display:block}
+.selected-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:13px 16px;margin-bottom:20px;font-size:13px}
+.selected-summary span{color:var(--muted)}
+.selected-summary b{color:var(--cyan)}
+.selected-summary a{color:var(--dim);font-size:12px;text-decoration:underline}
+
+/* footer */
+footer{padding:46px 0 34px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot-inner p{font-size:12px;color:var(--dim)}
+.foot-links{display:flex;gap:22px;font-size:12px;color:var(--dim)}
+.foot-links a:hover{color:var(--cyan)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .hero-inner,.craft,.sub-grid{grid-template-columns:1fr;gap:48px}
+  .hero-visual{padding-right:0;max-width:620px}
+  .visual-frame{height:460px}
+  .visual-card{left:0}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .plan.featured{transform:none}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:34px}
+  .step:nth-child(2)::after{display:none}
+  .voice-grid{grid-template-columns:1fr}
+  .craft-visual img{height:420px}
+}
+@media(max-width:760px){
+  .section{padding:78px 0}
+  .wrap{width:min(100% - 32px,var(--max))}
+  .nav-links,.nav-actions .btn{display:none}
+  .menu-btn{display:flex}
+  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg-soft);border-bottom:1px solid var(--line);padding:12px 16px}
+  .nav-links.open a{padding:12px 0}
+  .hero{padding-top:112px}
+  .hero h1{font-size:42px}
+  .hero-inner{padding-bottom:60px}
+  .visual-frame{height:380px}
+  .tag-1{top:14px;left:14px}
+  .tag-2{right:14px;bottom:14px}
+  .hero-stats{gap:24px}
+  .feature-grid,.craft-notes{grid-template-columns:1fr 1fr}
+  .scene-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step::after{display:none}
+  .form-panel{padding:26px 20px}
+}
+@media(max-width:520px){
+  .feature-grid,.craft-notes,.steps{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .hero-stats b{font-size:22px}
+  .plans-top{align-items:flex-start;flex-direction:column}
+  .visual-frame{height:330px}
+  .visual-card{width:calc(100% - 20px)}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark">W</span><span>袜序 <em>WAXU</em></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">为什么订阅</a>
+      <a href="#craft">品质细节</a>
+      <a href="#plans">订阅方案</a>
+      <a href="#how">如何运作</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#subscribe" class="btn btn-primary btn-sm">立即订阅 →</a>
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Monthly Sock Club</span>
+      <h1>好袜不张扬，<br><span class="hl">细节</span>替你说话。</h1>
+      <p>每月一套精选商务袜，按季配色、按场景搭配。不用挑、不用囤，顺丰包邮到家——把穿袜这件小事，交给懂的人。</p>
+      <div class="hero-actions">
+        <a href="#plans" class="btn btn-primary">选择订阅方案 <span>→</span></a>
+        <a href="#craft" class="btn btn-ghost">了解品质细节</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12,000+</b><span>在订会员</span></div>
+        <div><b>4.9 / 5</b><span>会员评分</span></div>
+        <div><b>0 元</b><span>全年运费</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-frame">
+        <img src="assets/hero.jpg" alt="商务男士穿着灰色正装袜与皮鞋">
+        <div class="float-tag tag-1">本月精选 · 绅士灰纹</div>
+        <div class="float-tag tag-2">全国包邮 <b>0 运费</b></div>
+      </div>
+      <div class="visual-card">
+        <div class="vc-top">MONTHLY BOX · 月度 subscription</div>
+        <div class="vc-row"><span>下次配送</span><b>每月 5 日</b></div>
+        <div class="vc-row"><span>本月搭配</span><b>4 双 · 经典色系</b></div>
+        <div class="vc-row"><span>配送方式</span><b>顺丰包邮</b></div>
+        <div class="vc-bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>82% 精梳棉</span><span>无缝袜头</span><span>抗菌防臭</span><span>高弹不勒腿</span><span>全国包邮</span><span>随时暂停</span>
+      <span>82% 精梳棉</span><span>无缝袜头</span><span>抗菌防臭</span><span>高弹不勒腿</span><span>全国包邮</span><span>随时暂停</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why Subscribe</span>
+      <h2>袜子不该是<br>最后才想起的那件事</h2>
+      <p>开会、见客户、出差——一双不起眼的袜子，往往决定整身造型是否经得起近看。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+        <h3>每月 automatic 上新</h3>
+        <p>按月寄送当季配色与款式，不用记着补货，也不用在柜台前纠结买哪双。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 7v12"/></svg></div>
+        <h3>全国包邮 0 运费</h3>
+        <p>无论一线城市还是县城，每期配送运费我们承担，订阅价就是到手价。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-10 10-10 10z"/></svg></div>
+        <h3>精梳棉亲肤透气</h3>
+        <p>82% 精梳棉搭配弹力纤维，久坐不闷脚，走一天依然干爽有型。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 16 0M12 8v4l3 2"/></svg></div>
+        <h3>随时暂停或取消</h3>
+        <p>出差、旅行、换季不需要？一键跳过本期，不绑定、不续费陷阱。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section craft" id="craft">
+  <div class="wrap">
+    <div class="craft-visual reveal">
+      <img src="assets/product.jpg" alt="深色正装袜细节">
+      <div class="craft-badge">DETAIL / 01 — 纱线与织法</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Craftsmanship</span>
+      <h2>看得见的材质，<br>看不见的讲究</h2>
+      <p class="lead">从纱线到袜头，每一处都为长时间穿着设计。不靠夸张 logos，靠脚感说话。</p>
+      <div class="material">
+        <div class="material-top"><span>精梳棉 Combed Cotton</span><b>82%</b></div>
+        <div class="material-bar"><i data-w="82%"></i></div>
+      </div>
+      <div class="material">
+        <div class="material-top"><span>弹力纤维 Elastane</span><b>15%</b></div>
+        <div class="material-bar"><i data-w="15%"></i></div>
+      </div>
+      <div class="material">
+        <div class="material-top"><span>抗菌银离子纤维</span><b>3%</b></div>
+        <div class="material-bar"><i class="gold" data-w="3%"></i></div>
+      </div>
+      <div class="craft-notes">
+        <div>手工对目缝头，无凸起磨脚</div>
+        <div>高弹袜口，久穿不勒痕</div>
+        <div>加固脚跟与袜头，耐磨翻倍</div>
+        <div>色牢度 4 级以上，不易褪色</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="scene-grid">
+      <div class="scene-card reveal"><img src="assets/lifestyle.jpg" alt="棕色皮鞋搭配灰色正装袜"><div class="scene-cap"><span>01 / 会议日</span><b>棕色皮鞋 + 灰色罗纹，稳重但不沉闷</b></div></div>
+      <div class="scene-card reveal"><img src="assets/model.jpg" alt="商务男士正装袜穿搭"><div class="scene-cap"><span>02 / 通勤日</span><b>细纹与微光泽，给裤脚一点分寸感</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="wrap">
+    <div class="plans-top">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Subscription Plans</span>
+        <h2>选一个节奏，<br>剩下的交给我们</h2>
+        <p>所有方案均含全国包邮，可随时暂停、跳过或取消。</p>
+      </div>
+      <div class="toggle reveal" id="billingToggle">
+        <button type="button" class="active" data-mult="1">月付</button>
+        <button type="button" data-mult="0.9">季付 <small>省 10%</small></button>
+        <button type="button" data-mult="0.8">年付 <small>省 20%</small></button>
+      </div>
+    </div>
+    <div class="plan-grid">
+      <div class="plan reveal" data-plan="轻装试用" data-price="39">
+        <h3>轻装试用</h3>
+        <div class="sub">适合刚开始尝试订阅</div>
+        <div class="price"><span class="cur">¥</span><span class="num">39</span><span class="per">/ 月</span></div>
+        <div class="price-note">每月 2 双 · 全国包邮</div>
+        <ul>
+          <li>每月 2 双精选商务袜</li>
+          <li>基础经典色系随机搭配</li>
+          <li>可随时暂停或取消</li>
+          <li>会员价换购全场商品</li>
+        </ul>
+        <button type="button" class="plan-btn">选择此方案</button>
+      </div>
+      <div class="plan featured reveal" data-plan="经典通勤" data-price="69">
+        <div class="plan-badge">最受欢迎</div>
+        <h3>经典通勤</h3>
+        <div class="sub">一周五天，刚好够换</div>
+        <div class="price"><span class="cur">¥</span><span class="num">69</span><span class="per">/ 月</span></div>
+        <div class="price-note">每月 4 双 · 全国包邮</div>
+        <ul>
+          <li>每月 4 双精选商务袜</li>
+          <li>按当季场景主题配色</li>
+          <li>可选深色 / 经典 / 混搭偏好</li>
+          <li>优先体验新品与联名款</li>
+          <li>破损免费补寄</li>
+        </ul>
+        <button type="button" class="plan-btn">选择此方案</button>
+      </div>
+      <div class="plan reveal" data-plan="绅士尊享" data-price="99">
+        <h3>绅士尊享</h3>
+        <div class="sub">高频差旅与正式场合</div>
+        <div class="price"><span class="cur">¥</span><span class="num">99</span><span class="per">/ 月</span></div>
+        <div class="price-note">每月 6 双 · 全国包邮</div>
+        <ul>
+          <li>每月 6 双高品质商务袜</li>
+          <li>含 1 双限量设计款</li>
+          <li>专属配色顾问一对一</li>
+          <li>顺丰优先发货</li>
+          <li>生日月加赠礼盒</li>
+        </ul>
+        <button type="button" class="plan-btn">选择此方案</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>四步，开始你的<br>月度袜盒</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>选择方案</h3><p>挑一个适合自己的月度节奏，随时可调整。</p></div>
+      <div class="step reveal"><h3>设定偏好</h3><p>告诉我们会见的场合与色系偏好，按月匹配。</p></div>
+      <div class="step reveal"><h3>每月送达</h3><p>每月 5 日统一发货，顺丰包邮，不出门也能收。</p></div>
+      <div class="step reveal"><h3>自由调整</h3><p>跳过一期、更换色系、暂停订阅，都在 account 一键完成。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg-soft);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Member Voices</span>
+      <h2>他们已经<br>不再想袜子这件事</h2>
+    </div>
+    <div class="voice-grid">
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <p>“以前出差前总在行李箱里塞一堆袜子，现在每月一盒刚好够用，颜色也统一了，搭配省心很多。”</p>
+        <div class="voice-by"><div class="avatar">陈</div><div><b>陈先生</b><span>经典通勤 · 订阅 14 个月</span></div></div>
+      </div>
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <p>“灰色罗纹那期最喜欢，厚度刚好。有一次袜头开线，客服当天就补寄了两双，没有扯皮。”</p>
+        <div class="voice-by"><div class="avatar">林</div><div><b>林先生</b><span>绅士尊享 · 订阅 8 个月</span></div></div>
+      </div>
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <p>“客户会议多，袜子细节会被注意到。订阅之后基本不用自己挑，省下来的时间比省下来的钱值钱。”</p>
+        <div class="voice-by"><div class="avatar">周</div><div><b>周先生</b><span>经典通勤 · 订阅 21 个月</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>订阅前，<br>你可能想知道</h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>订阅后多久能收到第一盒？</summary><p>付款后 48 小时内发出，偏远地区一般 3–5 天送达。此后固定每月 5 日统一发货，物流单号会提前一天发送到你的手机。</p></details>
+      <details><summary>可以自己选颜色和款式吗？</summary><p>可以。订阅时可选择深色、经典、混搭三类偏好；经典通勤与绅士尊享方案支持在每期发货前 7 天更换当期主题色系。</p></details>
+      <details><summary>如何暂停、跳过或取消订阅？</summary><p>在个人账户的「订阅管理」中一键操作，无违约金、无最低订阅时长要求。跳过本期不收费，暂停期间保留会员价。</p></details>
+      <details><summary>尺码不合适或者质量有问题怎么办？</summary><p>尺码问题可在收货后 7 天内免费更换一次；非人为的质量问题（开线、脱纱、破损）在订阅期内无条件补寄。</p></details>
+      <details><summary>包邮包含哪些地区？</summary><p>中国大陆全境包邮，含港澳台以外的所有省份；新疆、西藏、内蒙古等地区同样包邮，不额外收取运费。</p></details>
+      <details><summary>可以同时订阅多个方案吗？</summary><p>可以。同一账户支持多份订阅，适合为自己和家人分别设置不同的色系偏好，每期合并发货。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section subscribe" id="subscribe">
+  <div class="wrap sub-grid">
+    <div class="reveal">
+      <span class="eyebrow">Start Today</span>
+      <h2>从下个月起，<br>少操心一件事</h2>
+      <p class="lead">留下联系方式，我们会帮你确认方案与色系偏好。首盒可在下单后 48 小时内发出。</p>
+      <div class="sub-points">
+        <div>全国包邮，订阅价即到手价</div>
+        <div>首盒不满意，7 天内可申请退款</div>
+        <div>不推送骚扰信息，随时可退订</div>
+      </div>
+    </div>
+    <div class="form-panel reveal">
+      <h3>订阅登记</h3>
+      <div class="hint">填写信息后，顾问会在 1 个工作日内与你确认</div>
+      <div class="selected-summary">
+        <span>当前选择：<b id="planSummary">经典通勤 · 月付 ¥69 / 月</b></span>
+        <a href="#plans">修改</a>
+      </div>
+      <form id="subForm" novalidate>
+        <div class="field">
+          <label for="phone">手机号码</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="用于接收发货通知" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="wechat">微信号（选填）</label>
+          <input id="wechat" name="wechat" type="text" placeholder="方便顾问添加你确认色系偏好">
+        </div>
+        <button type="submit" class="btn btn-primary">确认订阅 →</button>
+        <p class="form-note">提交即表示同意我们仅将上述信息用于本次订阅沟通</p>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <a href="#top" class="logo"><span class="logo-mark">W</span><span>袜序 <em>WAXU</em></span></a>
+    <p>© <span id="year">2026</span> 袜序 WAXU · 男士商务袜月度订阅</p>
+    <div class="foot-links"><a href="#craft">品质细节</a><a href="#plans">订阅方案</a><a href="#faq">常见问题</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var billingMult = 1;
+  var selected = { name:'经典通勤', base:69 };
+
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){ navLinks.classList.toggle('open'); });
+  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ navLinks.classList.remove('open'); }); });
+
+  var plans = Array.prototype.slice.call(document.querySelectorAll('.plan'));
+  function updatePrices(){
+    plans.forEach(function(p){
+      var num = p.querySelector('.num');
+      num.textContent = Math.round(parseFloat(p.dataset.price) * billingMult);
+    });
+    updateSummary();
+  }
+  function updateSummary(){
+    document.getElementById('planSummary').textContent =
+      selected.name + ' · ' + (billingMult === 1 ? '月付' : billingMult === .9 ? '季付' : '年付') +
+      ' ¥' + Math.round(selected.base * billingMult) + ' / 月';
+  }
+  document.querySelectorAll('#billingToggle button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#billingToggle button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      billingMult = parseFloat(btn.dataset.mult);
+      updatePrices();
+    });
+  });
+  plans.forEach(function(p){
+    p.querySelector('.plan-btn').addEventListener('click',function(){
+      plans.forEach(function(x){
+        x.classList.remove('selected');
+        x.querySelector('.plan-btn').textContent = '选择此方案';
+      });
+      p.classList.add('selected');
+      p.querySelector('.plan-btn').textContent = '已选择 ✓';
+      selected = { name:p.dataset.plan, base:parseFloat(p.dataset.price) };
+      updateSummary();
+    });
+  });
+  plans[1].classList.add('selected');
+  plans[1].querySelector('.plan-btn').textContent = '已选择 ✓';
+  updateSummary();
+
+  document.querySelectorAll('details').forEach(function(d){
+    d.addEventListener('toggle',function(){
+      if(d.open) document.querySelectorAll('details').forEach(function(o){ if(o!==d) o.open=false; });
+    });
+  });
+
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
+
+  var barObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.material-bar i').forEach(function(i){ i.style.width = i.dataset.w; });
+        barObserver.unobserve(e.target);
+      }
+    });
+  },{threshold:.25});
+  var craftBlock = document.querySelector('.craft .material');
+  if(craftBlock) barObserver.observe(craftBlock);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('subForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var phone = document.getElementById('phone').value.trim();
+    if(!/^1[3-9]\d{9}$/.test(phone)){
+      msg.textContent = '请输入有效的 11 位手机号码';
+      msg.style.color = '#FF8A8A';
+      msg.classList.add('show');
+      document.getElementById('phone').focus();
+      return;
+    }
+    msg.style.color = '';
+    msg.textContent = '登记成功：' + selected.name + ' · ' + (billingMult===1?'月付':billingMult===.9?'季付':'年付') + '。我们会尽快与你确认色系偏好。';
+    msg.classList.add('show');
+    form.querySelector('button[type=submit]').textContent = '已提交 ✓';
+  });
+})();
+</script>
+</body>
+</html>
